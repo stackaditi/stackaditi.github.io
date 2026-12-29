@@ -129,4 +129,25 @@ window.addEventListener("resize",()=>{if(matchMedia("(max-width:620px)").matches
 // Start with the unobstructed desktop.
 const note=document.querySelector('.sticky textarea');
 try {note.value=localStorage.getItem('aditios-note')||'';note.addEventListener('input',()=>localStorage.setItem('aditios-note',note.value));} catch(e){}
-let wallpaper=0;document.getElementById('wallpaperBtn').addEventListener('click',()=>{wallpaper=(wallpaper+1)%3;document.body.dataset.wallpaper=wallpaper;});
+// Interactive wallpaper, independent of desktop windows.
+const wallpaperModes=['0','1','2','live'];
+let wallpaper='0';
+try { const saved=localStorage.getItem('aditios-wallpaper'); if(wallpaperModes.includes(saved)) wallpaper=saved; } catch(e) {}
+const wallpaperButton=document.getElementById('wallpaperBtn');
+const wallpaperMenu=document.createElement('div');
+wallpaperMenu.className='wallpaper-menu'; wallpaperMenu.hidden=true;
+wallpaperButton.setAttribute('aria-expanded','false');
+wallpaperButton.after(wallpaperMenu);
+const wallpaperLabels=['Classic Pink','Blue Gradient','Sage Gradient','Interactive Aurora'];
+function applyWallpaper(mode){wallpaper=mode;document.body.dataset.wallpaper=mode;try{localStorage.setItem('aditios-wallpaper',mode);}catch(e){} wallpaperMenu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));}
+function closeWallpaperMenu(){wallpaperMenu.hidden=true;wallpaperButton.setAttribute('aria-expanded','false');}
+wallpaperModes.forEach((mode,i)=>{const b=document.createElement('button');b.textContent=wallpaperLabels[i];b.dataset.mode=mode;b.addEventListener('click',()=>{applyWallpaper(mode);closeWallpaperMenu();});wallpaperMenu.append(b);});
+const resetWallpaper=document.createElement('button');resetWallpaper.textContent='Reset to Default';resetWallpaper.addEventListener('click',()=>{applyWallpaper('0');closeWallpaperMenu();});wallpaperMenu.append(resetWallpaper);
+wallpaperButton.addEventListener('click',()=>{wallpaperMenu.hidden=!wallpaperMenu.hidden;wallpaperButton.setAttribute('aria-expanded',String(!wallpaperMenu.hidden));});
+document.addEventListener('pointerdown',e=>{if(!wallpaperMenu.contains(e.target)&&!wallpaperButton.contains(e.target))closeWallpaperMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWallpaperMenu();});
+const aurora=document.createElement('div');aurora.className='live-aurora';aurora.setAttribute('aria-hidden','true');document.body.prepend(aurora);
+for(let i=0;i<18;i++){const dot=document.createElement('i');dot.style.setProperty('--x',`${(i*37+13)%100}%`);dot.style.setProperty('--y',`${(i*53+7)%100}%`);dot.style.setProperty('--delay',`${-i*1.7}s`);dot.style.setProperty('--duration',`${12+i%7}s`);aurora.append(dot);}
+let pendingPointer=false;let px=50,py=50;
+window.addEventListener('pointermove',e=>{if(wallpaper!=='live'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;px=e.clientX/innerWidth*100;py=e.clientY/innerHeight*100;if(!pendingPointer){pendingPointer=true;requestAnimationFrame(()=>{aurora.style.setProperty('--mx',px+'%');aurora.style.setProperty('--my',py+'%');pendingPointer=false;});}},{passive:true});
+applyWallpaper(wallpaper);
