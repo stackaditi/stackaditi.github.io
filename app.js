@@ -120,4 +120,7 @@ document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
 function updateClock(){let d=new Date();document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-IN",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(d)}
 updateClock();setInterval(updateClock,15000);
 window.addEventListener("resize",()=>{if(matchMedia("(max-width:620px)").matches)return;for(const w of windows.values()){if(w.classList.contains("maximized"))continue;w.style.width=Math.min(w.offsetWidth,desktop.clientWidth-16)+"px";w.style.height=Math.min(w.offsetHeight,desktop.clientHeight-16)+"px";w.style.left=Math.max(0,Math.min(w.offsetLeft,desktop.clientWidth-w.offsetWidth))+"px";w.style.top=Math.max(0,Math.min(w.offsetTop,desktop.clientHeight-48))+"px"}});
-openApp("about");
+// Start with the unobstructed desktop.
+const note=document.querySelector('.sticky textarea');
+try {note.value=localStorage.getItem('aditios-note')||'';note.addEventListener('input',()=>localStorage.setItem('aditios-note',note.value));} catch(e){}
+let wallpaper=0;document.getElementById('wallpaperBtn').addEventListener('click',()=>{wallpaper=(wallpaper+1)%3;document.body.dataset.wallpaper=wallpaper;});

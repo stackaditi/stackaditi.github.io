@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eceaf0">
   <meta name="description" content="Explore Aditi Sahay's projects, skills and learning journey in an interactive desktop portfolio.">
-  <title>Aditi Sahay · Desk</title>
+  <title>AditiOS · Aditi Sahay</title>
   <link rel="canonical" href="https://stackaditi.github.io/">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -14,32 +14,40 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="brand" id="homeBtn" aria-label="Open profile"><span class="brand-icon">a.</span><strong>Aditi Desk</strong></button>
-    <nav aria-label="Workspace menu"><button data-open="about">About</button><button data-open="projects">Projects</button><button data-open="skills">Skills</button><button data-open="contact">Contact</button></nav>
-    <div class="status"><button id="searchBtn" aria-label="Search apps"><span class="search-symbol"></span><span class="search-label">Search</span></button><span class="status-dot" title="Available for opportunities"></span><time id="clock"></time></div>
+    <button class="brand" id="homeBtn" aria-label="Open profile"><span class="apple-mark" aria-hidden="true">●</span><strong>Finder</strong></button>
+    <nav aria-label="Workspace menu"><button data-open="projects">File</button><button data-open="skills">View</button><button data-open="journey">Go</button><button id="wallpaperBtn">Wallpaper</button><button data-open="contact">Help</button></nav>
+    <div class="status"><button id="searchBtn" aria-label="Search apps"><span class="search-symbol"></span><span class="search-label">Search</span></button><span class="system-symbols" aria-hidden="true">◉　⌁　▰</span><time id="clock"></time></div>
   </header>
   <main id="desktop" aria-label="Aditi's interactive portfolio">
-    <aside class="desktop-id">
-      <div class="desktop-eyebrow"><span></span> AVAILABLE FOR OPPORTUNITIES</div>
-      <h1>Aditi<br>Sahay<span>.</span></h1>
-      <p>Software development<br> & data science</p>
-      <div class="desktop-meta">Durgapur, India · CSE (Data Science)</div>
-    </aside>
-    <div class="shortcuts" aria-label="Desktop shortcuts">
-      <button data-open="projects"><span class="desktop-icon icon-folder"><i></i></span><span>My Projects</span></button>
-      <button data-open="about"><span class="desktop-icon icon-person"><i></i></span><span>About Me</span></button>
-      <button data-open="terminal"><span class="desktop-icon icon-terminal">›_</span><span>Terminal</span></button>
-    </div>
+    <section class="folder-widget desktop-widget" aria-label="Portfolio folders">
+      <button data-open="about"><span class="pink-folder"></span>About Me</button>
+      <button data-open="projects"><span class="pink-folder"></span>Projects</button>
+      <button data-open="skills"><span class="pink-folder"></span>Skills</button>
+      <button data-open="journey"><span class="pink-folder"></span>Education</button>
+    </section>
+    <section class="profile-widget desktop-widget"><img src="aditi.webp" alt="Aditi Sahay"><div><small>MY WORKSPACE</small><h1>Aditi Sahay</h1><p>Software development &amp; data science</p><button data-open="about">Open profile ↗</button></div></section>
+    <section class="apps-widget desktop-widget" aria-label="Applications">
+      <button data-open="projects"><span class="mac-icon finder">◕‿◕</span>Finder</button>
+      <button data-open="search"><span class="mac-icon launch">▦</span>Launchpad</button>
+      <button data-open="terminal"><span class="mac-icon term">&gt;_</span>Terminal</button>
+      <button data-open="skills"><span class="mac-icon codeapp">&lt;/&gt;</span>Skills</button>
+      <button data-open="journey"><span class="mac-icon calendar">29</span>Journey</button>
+      <button data-open="contact"><span class="mac-icon mailapp">✉</span>Mail</button>
+      <a href="https://github.com/stackaditi" target="_blank" rel="noopener"><span class="mac-icon gitapp">GH</span>GitHub</a>
+      <a href="https://www.linkedin.com/in/aditi-sahay-274465301/" target="_blank" rel="noopener"><span class="mac-icon linked">in</span>LinkedIn</a>
+      <a href="https://leetcode.com/u/Aditi1511/" target="_blank" rel="noopener"><span class="mac-icon leet">&lt;</span>LeetCode</a>
+    </section>
+    <section class="sticky"><div class="sticky-bar">•••</div><strong>To do list:</strong><label><input type="checkbox"> Practise DSA</label><label><input type="checkbox"> Build projects</label><label><input type="checkbox"> Keep learning</label><textarea aria-label="Personal notes" placeholder="Write a note…"></textarea></section>
     <div id="windowLayer" aria-live="polite"></div>
-    <div class="desktop-foot">A little workspace for the things I build, study and learn.</div>
+
   </main>
   <footer class="dock-area">
     <div class="dock" aria-label="Application dock">
-      <button class="dock-app" data-open="about" aria-label="About"><span class="dock-icon icon-person"><i></i></span><span class="dock-label">About</span><span class="running"></span></button>
-      <button class="dock-app" data-open="projects" aria-label="Projects"><span class="dock-icon icon-folder"><i></i></span><span class="dock-label">Projects</span><span class="running"></span></button>
-      <button class="dock-app" data-open="skills" aria-label="Skills"><span class="dock-icon icon-code">&lt;/&gt;</span><span class="dock-label">Skills</span><span class="running"></span></button>
-      <button class="dock-app" data-open="journey" aria-label="Journey"><span class="dock-icon icon-notebook"><i>≡</i></span><span class="dock-label">Journey</span><span class="running"></span></button>
-      <button class="dock-app" data-open="contact" aria-label="Contact"><span class="dock-icon icon-mail"><i></i></span><span class="dock-label">Contact</span><span class="running"></span></button>
+      <button class="dock-app" data-open="about" aria-label="About"><span class="dock-icon mac-icon finder">◕‿◕</span><span class="dock-label">About</span><span class="running"></span></button>
+      <button class="dock-app" data-open="projects" aria-label="Projects"><span class="dock-icon mac-icon launch">▦</span><span class="dock-label">Projects</span><span class="running"></span></button>
+      <button class="dock-app" data-open="skills" aria-label="Skills"><span class="dock-icon mac-icon codeapp">&lt;/&gt;</span><span class="dock-label">Skills</span><span class="running"></span></button>
+      <button class="dock-app" data-open="journey" aria-label="Journey"><span class="dock-icon mac-icon calendar">29</span><span class="dock-label">Journey</span><span class="running"></span></button>
+      <button class="dock-app" data-open="contact" aria-label="Contact"><span class="dock-icon mac-icon mailapp">✉</span><span class="dock-label">Contact</span><span class="running"></span></button>
       <span class="dock-divider"></span>
       <button class="dock-app" data-open="terminal" aria-label="Terminal"><span class="dock-icon icon-terminal">›_</span><span class="dock-label">Terminal</span><span class="running"></span></button>
       <a class="dock-app dock-link" href="https://github.com/stackaditi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="dock-icon icon-github">GH</span><span class="dock-label">GitHub</span></a>
