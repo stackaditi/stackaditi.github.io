@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Aditi Sahay's projects, skills and learning journey in an interactive desktop portfolio.">
   <title>AditiOS · Aditi Sahay</title>
   <link rel="canonical" href="https://stackaditi.github.io/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>
   (()=>{const u=new URL(location.href);let changed=false;for(const key of [...u.searchParams.keys()]){if(/^utm_/i.test(key)){u.searchParams.delete(key);changed=true}}if(changed)history.replaceState(null,"",u.pathname+u.search+u.hash)})();
   </script>
@@ -27,8 +27,8 @@
     </section>
     <section class="profile-widget desktop-widget"><img src="aditi.webp" alt="Aditi Sahay"><div><small>MY WORKSPACE</small><h1>Aditi Sahay</h1><p>Software development &amp; data science</p><button data-open="about">Open profile ↗</button></div></section>
     <section class="apps-widget desktop-widget" aria-label="Applications">
-      <button data-open="projects"><span class="mac-icon finder">◕‿◕</span>Finder</button>
-      <button data-open="search"><span class="mac-icon launch">▦</span>Launchpad</button>
+      <button data-open="projects"><span class="mac-icon finder"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#c5e6ff"/><path d="M10 0H26L20 27H27L25 48H10Q0 48 0 38V10Q0 0 10 0" fill="#42a8ef"/><path d="M12 15v5m24-5v5M10 30q14 12 28 0M26 2l-6 25h7l-2 19" fill="none" stroke="#153b62" stroke-width="2" stroke-linecap="round"/></svg></span>Finder</button>
+      <button data-open="search"><span class="mac-icon launch"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#ef737c"/><rect x="14" y="3" width="8" height="8" rx="2" fill="#f4c74e"/><rect x="25" y="3" width="8" height="8" rx="2" fill="#79c67a"/><rect x="3" y="14" width="8" height="8" rx="2" fill="#66b5f3"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#a38bdc"/><rect x="25" y="14" width="8" height="8" rx="2" fill="#ef9c65"/><rect x="3" y="25" width="8" height="8" rx="2" fill="#62c8c3"/><rect x="14" y="25" width="8" height="8" rx="2" fill="#8da0b7"/><rect x="25" y="25" width="8" height="8" rx="2" fill="#df82ae"/></svg></span>Launchpad</button>
       <button data-open="terminal"><span class="mac-icon term">&gt;_</span>Terminal</button>
       <button data-open="skills"><span class="mac-icon codeapp">&lt;/&gt;</span>Skills</button>
       <button data-open="journey"><span class="mac-icon calendar">29</span>Journey</button>
@@ -43,8 +43,8 @@
   </main>
   <footer class="dock-area">
     <div class="dock" aria-label="Application dock">
-      <button class="dock-app" data-open="about" aria-label="About"><span class="dock-icon mac-icon finder">◕‿◕</span><span class="dock-label">About</span><span class="running"></span></button>
-      <button class="dock-app" data-open="projects" aria-label="Projects"><span class="dock-icon mac-icon launch">▦</span><span class="dock-label">Projects</span><span class="running"></span></button>
+      <button class="dock-app" data-open="about" aria-label="About"><span class="dock-icon mac-icon finder"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#c5e6ff"/><path d="M10 0H26L20 27H27L25 48H10Q0 48 0 38V10Q0 0 10 0" fill="#42a8ef"/><path d="M12 15v5m24-5v5M10 30q14 12 28 0M26 2l-6 25h7l-2 19" fill="none" stroke="#153b62" stroke-width="2" stroke-linecap="round"/></svg></span><span class="dock-label">About</span><span class="running"></span></button>
+      <button class="dock-app" data-open="projects" aria-label="Projects"><span class="dock-icon mac-icon launch"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#ef737c"/><rect x="14" y="3" width="8" height="8" rx="2" fill="#f4c74e"/><rect x="25" y="3" width="8" height="8" rx="2" fill="#79c67a"/><rect x="3" y="14" width="8" height="8" rx="2" fill="#66b5f3"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#a38bdc"/><rect x="25" y="14" width="8" height="8" rx="2" fill="#ef9c65"/><rect x="3" y="25" width="8" height="8" rx="2" fill="#62c8c3"/><rect x="14" y="25" width="8" height="8" rx="2" fill="#8da0b7"/><rect x="25" y="25" width="8" height="8" rx="2" fill="#df82ae"/></svg></span><span class="dock-label">Projects</span><span class="running"></span></button>
       <button class="dock-app" data-open="skills" aria-label="Skills"><span class="dock-icon mac-icon codeapp">&lt;/&gt;</span><span class="dock-label">Skills</span><span class="running"></span></button>
       <button class="dock-app" data-open="journey" aria-label="Journey"><span class="dock-icon mac-icon calendar">29</span><span class="dock-label">Journey</span><span class="running"></span></button>
       <button class="dock-app" data-open="contact" aria-label="Contact"><span class="dock-icon mac-icon mailapp">✉</span><span class="dock-label">Contact</span><span class="running"></span></button>
@@ -59,14 +59,14 @@
       <header class="window-bar">
         <div class="window-title"></div>
         <div class="window-controls">
+          <button class="window-control close" type="button" aria-label="Close window" title="Close">×</button>
           <button class="window-control minimize" type="button" aria-label="Minimize window" title="Minimize">−</button>
           <button class="window-control maximize" type="button" aria-label="Maximize window" title="Maximize">□</button>
-          <button class="window-control close" type="button" aria-label="Close window" title="Close">×</button>
         </div>
       </header>
       <div class="window-content"></div>
     </section>
   </template>
-  <script src="data.js"></script><script src="app.js"></script>
+  <script src="data.js"></script><script src="app.js?v=4"></script>
 </body>
 </html>

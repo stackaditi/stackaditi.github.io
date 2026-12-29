@@ -39,9 +39,9 @@ function openApp(id){if(!appInfo[id])return;let win=windows.get(id);
  if(win){win.hidden=false;setFocus(win);dock();if(id==="terminal")win.querySelector("input").focus();if(id==="search")win.querySelector("input").focus();return win}
  win=template.content.firstElementChild.cloneNode(true);win.dataset.app=id;win.classList.add(id+"-window");win.setAttribute("aria-label",appInfo[id].title);win.querySelector(".window-title").textContent=appInfo[id].title;layer.append(win);windows.set(id,win);place(win,id);
  win.addEventListener("pointerdown",()=>setFocus(win));
- win.querySelector(".close").addEventListener("click",()=>closeApp(id));
- win.querySelector(".minimize").addEventListener("click",()=>minimizeApp(id));
- win.querySelector(".maximize").addEventListener("click",()=>toggleMax(win));
+ win.querySelector(".close").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeApp(id)});
+ win.querySelector(".minimize").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();minimizeApp(id)});
+ win.querySelector(".maximize").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleMax(win)});
  const bar=win.querySelector(".window-bar");bar.addEventListener("dblclick",e=>{if(!e.target.closest("button"))toggleMax(win)});
  let drag=null;
  bar.addEventListener("pointerdown",e=>{
@@ -116,7 +116,7 @@ function renderTerminal(c){
 }
 document.addEventListener("click",e=>{const el=e.target.closest("[data-open]");if(!el||el.tagName==="A")return;openApp(el.dataset.open)});
 document.getElementById("homeBtn").addEventListener("click",()=>openApp("about"));document.getElementById("searchBtn").addEventListener("click",()=>openApp("search"));
-document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openApp("search")}if(e.key==="Escape"&&windows.has("search"))closeApp("search")});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openApp("search")}if(e.key==="Escape"){const top=[...windows.values()].filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex))[0];if(top)closeApp(top.dataset.app)}});
 function updateClock(){let d=new Date();document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-IN",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(d)}
 updateClock();setInterval(updateClock,15000);
 window.addEventListener("resize",()=>{if(matchMedia("(max-width:620px)").matches)return;for(const w of windows.values()){if(w.classList.contains("maximized"))continue;w.style.width=Math.min(w.offsetWidth,desktop.clientWidth-16)+"px";w.style.height=Math.min(w.offsetHeight,desktop.clientHeight-16)+"px";w.style.left=Math.max(0,Math.min(w.offsetLeft,desktop.clientWidth-w.offsetWidth))+"px";w.style.top=Math.max(0,Math.min(w.offsetTop,desktop.clientHeight-48))+"px"}});
