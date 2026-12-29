@@ -55,7 +55,7 @@ function openApp(id){if(!appInfo[id])return;let win=windows.get(id);
 }
 function renderApp(id,c){
  if(id==="about"){
- c.innerHTML=`<div class="profile-top"><div><div class="eyebrow">Hello, I'm</div><h2>Aditi Sahay.</h2><p>Final-year Computer Science (Data Science) student</p></div><img class="profile-photo" src="assets/aditi.webp" alt="Aditi Sahay"></div>
+ c.innerHTML=`<div class="profile-top"><div><div class="eyebrow">Hello, I'm</div><h2>Aditi Sahay.</h2><p>Final-year Computer Science (Data Science) student</p></div><img class="profile-photo" src="aditi.webp" alt="Aditi Sahay"></div>
  <div class="bio"><p>I am pursuing my B.Tech in Computer Science and Engineering (Data Science) at Dr. B.C. Roy Engineering College, Durgapur. I enjoy working on practical problems through programming, data science and web development, and I am interested in understanding how software can be built to make everyday tasks easier.</p>
  <p>My final-year research focuses on identifying rice varieties using geometric features extracted from images and evaluating different machine learning models. I have also worked on a browser extension for mindful browsing, a news website and a computer vision prototype.</p>
  <p>Currently, I am strengthening my foundation in Java, data structures and algorithms, SQL and Spring Boot. I am looking for entry-level opportunities where I can apply what I have learned, contribute to real projects and develop my skills further.</p></div>
