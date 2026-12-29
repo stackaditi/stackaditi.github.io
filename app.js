@@ -8,6 +8,8 @@ const appInfo={
  journey:{title:"Education & learning",description:"College and current focus"},
  contact:{title:"Contact",description:"Email and social profiles"},
  terminal:{title:"Terminal",description:"Explore using commands"},
+ resume:{title:"Resume",description:"Recruiter-friendly profile and printable resume"},
+ activity:{title:"Coding activity",description:"GitHub and LeetCode profiles"},
  search:{title:"Search",description:"Find an application"}
 };
 const projectMeta={
@@ -71,6 +73,12 @@ function renderApp(id,c){
  }else if(id==="contact"){
  c.innerHTML=`<h2>Let's connect.</h2><p>I am open to entry-level software development, data science and machine learning opportunities. If you would like to discuss my projects, share feedback or get in touch about an opportunity, I would be happy to hear from you.</p><div class="app-actions"><a class="primary" href="mailto:${email}">Email me ↗</a><button class="secondary" id="copyEmail">Copy email</button></div><p class="copy-note" role="status"></p><div class="contact-list">${Object.entries(links).map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><span><strong>${label}</strong><small>${label==="GitHub"?"Repositories & projects":label==="LinkedIn"?"Professional profile":"Coding practice & problem solving"}</small></span><span class="arrow">↗</span></a>`).join("")}<a href="mailto:${email}"><span><strong>Email</strong><small>${email}</small></span><span class="arrow">↗</span></a></div>`;
  c.querySelector("#copyEmail").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(email);c.querySelector(".copy-note").textContent="Email copied."}catch{c.querySelector(".copy-note").textContent=email}});
+ }else if(id==="resume"){
+ c.innerHTML=`<div class="resume-sheet"><h2>Aditi Sahay</h2><p>Final-year B.Tech · CSE (Data Science)</p><p>${htmlEscape(email)}</p><h3>Education</h3><p>Dr. B.C. Roy Engineering College, Durgapur · 2023–Present</p><h3>Technical skills</h3><p>Java, Python, SQL, JavaScript, OpenCV, Scikit-learn, Git</p><h3>Projects</h3>${Object.values(projects).map(p=>`<h4>${htmlEscape(p.title)}</h4><p>${htmlEscape(p.summary)}</p>`).join("")}<h3>Profiles</h3>${Object.entries(links).map(([k,v])=>link(v,k)).join(" ")}</div><div class="app-actions"><button class="primary print-resume">Print / Save as PDF</button></div>`;
+ c.querySelector('.print-resume').onclick=()=>{document.body.classList.add('printing-resume');window.print();document.body.classList.remove('printing-resume')};
+ }else if(id==="activity"){
+ c.innerHTML=`<h2>Coding activity</h2><p>Explore my public coding profiles.</p><h3>GitHub contributions</h3><img class="contribution-chart" alt="GitHub contribution calendar" src="https://ghchart.rshah.org/stackaditi"><p class="section-intro">Calendar supplied by a third-party service; visit GitHub for authoritative activity.</p>${link(links.GitHub,"GitHub profile")}<h3>LeetCode</h3><p>Java · Arrays · Strings · Two pointers</p>${link(links.LeetCode,"View current LeetCode statistics")}`;
+ c.querySelector('img').onerror=e=>{e.target.hidden=true};
  }else if(id==="terminal"){renderTerminal(c)}
  else if(id==="search"){
  c.innerHTML='<h2>Search the desk</h2><input class="search-input" type="search" placeholder="Find apps, projects, skills..." aria-label="Search the desk"><div class="search-results"></div>';
@@ -82,7 +90,7 @@ function renderApp(id,c){
  input.addEventListener("input",showResults);input.addEventListener("keydown",e=>{if(e.key==="Enter")results.querySelector("button")?.click()});showResults();requestAnimationFrame(()=>input.focus());
  }
 }
-function renderProjects(c){c.innerHTML=`<h2>Selected projects</h2><p class="section-intro">Open a project to read its implementation and what I learned.</p><div class="project-list">${Object.entries(projects).map(([key,p])=>`<button class="project-card" data-project="${key}"><span class="project-type">${htmlEscape(projectMeta[key].type)}</span><h3>${htmlEscape(p.title)}</h3><p>${htmlEscape(p.summary)}</p><span class="open-text">Open project →</span></button>`).join("")}</div>`;
+function renderProjects(c){c.innerHTML=`<div class="finder-layout"><aside class="finder-sidebar"><small>FAVOURITES</small><button data-open="about">⌂ About</button><button data-open="skills">⌘ Skills</button><button data-open="resume">▤ Resume</button><button data-open="activity">▥ Activity</button></aside><div><h2>Projects</h2><p class="section-intro">Open a folder to explore its implementation.</p><div class="project-list">${Object.entries(projects).map(([key,p])=>`<button class="project-card" data-project="${key}"><span class="pink-folder project-folder"></span><span class="project-type">${htmlEscape(projectMeta[key].type)}</span><h3>${htmlEscape(p.title)}</h3><p>${htmlEscape(p.summary)}</p>${tags(p.tags)}<span class="open-text">Open project →</span></button>`).join("")}</div></div></div>`;
  c.querySelectorAll("[data-project]").forEach(b=>b.addEventListener("click",()=>renderProject(c,b.dataset.project)));
 }
 function renderProject(c,key){let p=projects[key],m=projectMeta[key];if(!p)return;
@@ -91,12 +99,12 @@ function renderProject(c,key){let p=projects[key],m=projectMeta[key];if(!p)retur
  c.scrollTop=0;c.querySelector(".back").addEventListener("click",()=>renderProjects(c));
 }
 function renderTerminal(c){
- c.innerHTML='<div class="terminal-output" role="log" aria-live="polite"><p>Welcome to Aditi Desk.\nType <span class="prompt">help</span> to see available commands.</p></div><form class="terminal-form"><label for="cmd">aditi@desk:~ $</label><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">Run</button></form>';
+ c.innerHTML='<div class="terminal-output" role="log" aria-live="polite"><p>Welcome to AditiOS.\nType <span class="prompt">help</span> to see available commands.</p></div><form class="terminal-form"><label for="cmd">aditi@desk:~ $</label><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">Run</button></form>';
  const output=c.querySelector(".terminal-output"),input=c.querySelector("input");const history=[];let h=0;
  const say=(msg,prompt=false)=>{const p=document.createElement("p");p.textContent=msg;if(prompt)p.className="prompt";output.append(p);output.scrollTop=output.scrollHeight};
  function run(line){const [cmd,...args]=line.trim().toLowerCase().split(/\s+/);const arg=args.join(" ");
   switch(cmd){
-   case "help":say("Available commands:\n  about       View my profile\n  projects    List projects\n  skills      Show technical skills\n  journey     Education and learning\n  contact     Get contact details\n  ls          List portfolio apps\n  open NAME   Open an app (e.g. open projects)\n  whoami      About Aditi\n  date        Current local date\n  clear       Clear the screen");break;
+   case "help":say("Available commands:\n  about       View my profile\n  projects    List projects\n  skills      Show technical skills\n  journey     Education and learning\n  contact     Get contact details\n  ls          List portfolio apps\n  open NAME   Open an app (e.g. open projects)\n  whoami      About Aditi\n  resume      Open resume\n  activity    Open coding activity\n  date        Current local date\n  clear       Clear the screen");break;
    case "about":case "whoami":say("Aditi Sahay — final-year B.Tech CSE (Data Science) student. Interested in Java, software development and machine learning.");break;
    case "projects":say(Object.values(projects).map(p=>"• "+p.title+" — "+p.summary).join("\n"));break;
    case "skills":say(Object.values(skills).map(s=>s.title).join(" · "));break;
@@ -104,6 +112,7 @@ function renderTerminal(c){
    case "contact":say("Email: "+email+"\nGitHub: "+links.GitHub+"\nLinkedIn: "+links.LinkedIn+"\nLeetCode: "+links.LeetCode);break;
    case "ls":say(Object.keys(appInfo).join("   "));break;
    case "open":if(appInfo[arg]){openApp(arg);say("Opened "+arg+".")}else say("Unknown app. Type ls for available apps.");break;
+   case "resume":case "activity":openApp(cmd);say("Opened "+cmd+".");break;
    case "date":say(new Date().toLocaleString());break;
    case "clear":output.replaceChildren();break;
    case "":break;
@@ -117,7 +126,7 @@ function renderTerminal(c){
 document.addEventListener("click",e=>{const el=e.target.closest("[data-open]");if(!el||el.tagName==="A")return;openApp(el.dataset.open)});
 document.getElementById("homeBtn").addEventListener("click",()=>openApp("about"));document.getElementById("searchBtn").addEventListener("click",()=>openApp("search"));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openApp("search")}if(e.key==="Escape"){const top=[...windows.values()].filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex))[0];if(top)closeApp(top.dataset.app)}});
-function updateClock(){let d=new Date();document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-IN",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(d)}
+function updateClock(){let d=new Date();document.getElementById("calendarDay").textContent=d.getDate();document.getElementById("calendarMonth").textContent=d.toLocaleDateString("en",{month:"long",weekday:"long"});document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-IN",{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(d)}
 updateClock();setInterval(updateClock,15000);
 window.addEventListener("resize",()=>{if(matchMedia("(max-width:620px)").matches)return;for(const w of windows.values()){if(w.classList.contains("maximized"))continue;w.style.width=Math.min(w.offsetWidth,desktop.clientWidth-16)+"px";w.style.height=Math.min(w.offsetHeight,desktop.clientHeight-16)+"px";w.style.left=Math.max(0,Math.min(w.offsetLeft,desktop.clientWidth-w.offsetWidth))+"px";w.style.top=Math.max(0,Math.min(w.offsetTop,desktop.clientHeight-48))+"px"}});
 // Start with the unobstructed desktop.
